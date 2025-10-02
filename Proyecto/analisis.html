@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style4.css">
+    <title>Leaf-ID</title>
+    <style>
+        .btn-leafid {
+            background-color: #8BC34A !important;
+            color: #fff !important;
+            border: none !important;
+        }
+
+        .btn-leafid:hover,
+        .btn-leafid:focus {
+            background-color: #7CB342 !important;
+            color: #fff !important;
+            border: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- Sidebar -->
+            <div class="col-md-3 sidebar position-relative">
+                <div class="d-flex align-items-center mb-3">
+                    <a href="info.html" class="btn btn-leafid me-2">&larr;</a>
+                    <img src="img/leafidlogo.png" alt="LeafID Logo" style="height:90px;">
+                </div>
+                <div>
+                    <img src="img/planta1.jpg" alt="Planta 1" class="plant-img">
+                    <img src="img/planta2.jpg" alt="Planta 2" class="plant-img">
+                </div>
+                <p class="text-light small">
+                    Pequeña descripción de las plantas seleccionadas para el análisis. Aquí puedes escribir más
+                    detalles.
+                </p>
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" placeholder="Escribe aquí la descripción de la planta...">
+                    <a href="https://blog.hozelock.es/los-beneficios-las-plantas-del-cuidado-del-jardin/"
+                        target="_blank" class="btn btn-leafid">Enviar</a>
+                </div>
+                <!-- Iconos de descarga en la parte inferior izquierda de la columna -->
+                <div style="position: absolute; bottom: 30px; left: 20px; z-index: 4; display: flex; flex-direction: column; align-items: flex-start;">
+                    <div style="display: flex; gap: 16px;">
+                        <a href="https://play.google.com/store" target="_blank" title="Descargar en Google Play" class="btn-leafid" style="padding:0; border-radius:8px;">
+                            <img src="img/images2.png" alt="Google Play" style="height:56px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+                        </a>
+                        <a href="https://www.apple.com/app-store/" target="_blank" title="Descargar en App Store" class="btn-leafid" style="padding:0; border-radius:8px;">
+                            <img src="img/images.png" alt="App Store" style="height:56px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Principal -->
+            <div class="col-md-9 principal-fondo d-flex flex-column align-items-center justify-content-center" style="min-height: 100vh; position:relative;">
+                <div class="my-4 w-100 d-flex flex-column align-items-center" style="z-index:2; position:relative;">
+                    <label for="fotoPlanta" class="form-label text-white fs-5 mb-3">Selecciona una imagen de tu planta</label>
+                    <input type="file" id="fotoPlanta" accept="image/*" class="form-control mb-3" style="max-width: 300px;">
+                </div>
+                <a href="productos.html" class="btn btn-leafid mt-3" style="z-index:2; position:relative;">PRODUCTOS</a>
+                <img id="preview" src="" alt="Vista previa" style="display:none; max-width:350px; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,0.2); position:absolute; top:30px; left:50%; transform:translateX(-50%); z-index:3;">
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById('fotoPlanta').addEventListener('change', function(event){
+        const file = event.target.files[0];
+        const preview = document.getElementById('preview');
+        if(file){
+            const reader = new FileReader();
+            reader.onload = function(e){
+                preview.src = e.target.result;
+                preview.style.display = "block";
+            }
+            reader.readAsDataURL(file);
+        } else {
+            preview.src = "img/leafid7.jpg";
+            preview.style.display = "block";
+        }
+    });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

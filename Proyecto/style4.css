@@ -1,0 +1,97 @@
+ body {
+      background-color: #2e2e2e;
+      color: white;
+    }
+    .sidebar {
+      background-color: #1c1c1c;
+      border-right: 2px dashed #8BC34A;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .logo {
+      text-align: center;
+      margin-bottom: 200px;
+    }
+    .logo img {
+        text-align: center;
+      max-width: 150px;
+        height: auto;
+    }
+    .plant-img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    .main-img {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+    .btn-custom {
+      background-color: #8BC34A;
+      color: white;
+      font-weight: bold;
+    }
+    .btn-custom:hover {
+      background-color: #8BC34A;
+      color: white;
+    }
+
+
+.col-md-9.bg-analisis {
+    background-image: url('file:///C:/Users/SENA/Desktop/Proyecto/ImagenesProyecto/leafid4.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    position: relative;
+}
+
+
+.col-md-9.bg-analisis .contenido-superpuesto {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    background: rgba(0,0,0,0.4); 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.plant-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 5px 5px 10px 0;
+    border: 2px solid #8BC34A;
+    background: #fff;
+}
+.principal-fondo {
+    background-image: url('img/leafid7.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+}
+
+.principal-fondo::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.principal-fondo > * {
+    position: relative;
+    z-index: 2;
+}
